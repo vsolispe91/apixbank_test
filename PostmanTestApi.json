@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "XBANK - Tipo de Cambio",
+    "description": "Colección para probar el microservicio de tipo de cambio con límite de consultas por DNI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Consultar tipo de cambio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/cambio?dni=12345678",
+          "host": ["{{host}}"],
+          "path": ["cambio"],
+          "query": [
+            {
+              "key": "dni",
+              "value": "12345678"
+            }
+          ]
+        },
+        "description": "Consulta el tipo de cambio para el DNI especificado. Retorna error si se supera el límite diario."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "host",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
