@@ -1,0 +1,36 @@
+openapi: 3.0.2
+info:
+  title: Servicio de Tipo de Cambio - XBANK
+  version: "1.0.0"
+paths:
+  /cambio:
+    get:
+      summary: Consulta del tipo de cambio
+      description: Retorna el tipo de cambio si no se ha superado el límite diario
+      parameters:
+        - name: dni
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Documento Nacional de Identidad del cliente
+      responses:
+        '200':
+          description: Consulta exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoCambioResponse'
+        '400':
+          description: DNI faltante o inválido
+        '429':
+          description: Límite de consultas alcanzado
+components:
+  schemas:
+    TipoCambioResponse:
+      type: object
+      properties:
+        tipoCambio:
+          type: number
+          format: double
+          example: 3.75
